@@ -1,0 +1,104 @@
+This document lays out the class needed for each week 4 program and what they document
+
+Video project:
+
+- Video class
+    Member Varibles:
+    - _author[string]
+    - _title[string]
+    - _length[int]
+    - _comments[List<comment>]
+
+    Constructors:
+    - Video(author[string], title[string], length[string])
+
+    Methods:
+    - DisplayVideo()[return: void]
+    - AddNewComment(author, text)[return: void]
+
+- Comment class:
+    Member Varibles:
+    - _author[string]: The author of the comment
+    - _text[string]: The text in the comment
+
+    Constructors:
+    - Comment(author[string], text[string])
+
+    Methods:
+    - DisplayComment()[return: void]: 
+
+- Program flow:
+    The program will start by constructing a video with the basic information. It will then add a few comments
+    to the video using the AddNewComment method which will contruct a new comment and add it to the list. The 
+    program will repeat this for a few videos and then display them all at the end by calling DisplayVideo. 
+    When DisplayVideo is called it will display all the main video info then write the number of comments and 
+    loop through the list of comments using DisplayComment to display them.
+
+
+
+
+Online Ordering Project:
+- Order class:
+    Member Varibles(private):
+    - _customer[Customer]
+    - _products[List<Product>]
+
+    Constructors:
+    - N/A
+
+    Methods:
+    - AddProduct(name[string], id[string], price[float], quantity[float]) [return: void]
+    - SetCustomer(firstName[string], lastName[string], street[string], city[string], region[string], country[string]) [return: void]
+    - DisplayOrder(customer[string], products[list<products>]) [return: void]
+
+- Product class:
+    Member Varibles(private):
+    - _name[string]
+    - _productID[string]
+    - _price[float]
+    - _quantity[float]
+
+    Constructors:
+    - Product(name[string], id[string], price[float], quantity[float])
+
+    Methods: 
+    - GetTotal(quantity[float], price[float]) [return: float]
+    - GetPackingLabel(name[string], id[string]) [return: string]
+
+- Customer class:
+    Member Varibles(private):
+    - _firstName[string]
+    - _lastName[string]
+    - _address[Address]
+
+    Constructors:
+    - Customer(firstName[string], lastName[string], street[string], city[string], region[string], country[string])
+
+    Methods:
+    - CheckIfInUSA()[return: bool]
+    - SetAddress(street[string], city[string], region[string], country[string]) [return: void]
+    - DisplayCustomerInfo() [return: string]
+    - GetShippingLabel(firstName[string], lastName[string], address[Address])
+
+- Address class:
+    Member Varibles(private):
+    - _street[string]
+    - _city[string]
+    - _region[string]
+    - _country[string]
+
+    Constructors:
+    - Address(street[string], city[string], region[string], country[string])
+
+    Methods:  
+    - GetAddressString()[return: string]
+    - CheckIfInUSA()[return: bool]
+
+- Program flow: 
+    The program will start by initilaizing a order then add the info to the order using AddProduct and SetCustomer.
+    Those mehtods will then call on the methods in the other classes but that won't be visible to the main program.
+    For example AddCustomer will call the SetAddress method. Once each order is finished being made, it is added to list.
+    Once all the nessary info is set the order list will be looped through and each order will be displayed. First, the 
+    DisplayOrder method is called, which will call the GetShippingLabel method on the customer which calls on the
+    GetAddressString method. Next the program will loop through each product in the list and call the GetPackingLabel
+    method on each product. Once all the info is displayed, the program will repeat for the next order and finish.

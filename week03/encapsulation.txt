@@ -1,0 +1,19 @@
+Encapsulation is when you make hide how a class handles it data. 
+Hiding it means that you shouldn't be able to directly edit or see that data, or attributes outside of the class itself.
+
+The main benfit of Encapsulation is that it makes it much easier to upkeep you code. If you need to change how a class 
+handles data, you ony need to edit the class itself.
+
+Encapsulation is applied when you use make an attribute with the "private" access modifier. This makes it so you can't directly 
+access the attribute even if you want to.
+
+Code example: 
+
+public class Scripture
+{
+    private Reference _reference;
+    private List<Word> _words = [];
+
+    ...
+}
+
