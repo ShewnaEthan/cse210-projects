@@ -15,6 +15,7 @@ Video project:
     Methods:
     - DisplayVideo()[return: void]
     - AddNewComment(author, text)[return: void]
+    - GetNumberOfComments() [return: int]
 
 - Comment class:
     Member Varibles:
@@ -50,6 +51,7 @@ Online Ordering Project:
     - AddProduct(name[string], id[string], price[float], quantity[float]) [return: void]
     - SetCustomer(firstName[string], lastName[string], street[string], city[string], region[string], country[string]) [return: void]
     - DisplayOrder(customer[string], products[list<products>]) [return: void]
+    - GetShippingCost() [return: int]
 
 - Product class:
     Member Varibles(private):
