@@ -19,6 +19,7 @@ public class Activity
     public void DisplayEndingMessage()
     {
         Console.WriteLine("Well Done!");
+        DisplaySpinner(3);
         Console.WriteLine($"You have completed another {_duration} seconds of the {_name} Activity");
     }
     public void DisplaySpinner(int seconds)
@@ -34,7 +35,7 @@ public class Activity
         {
             string s = spinnerIcons[i];
             Console.Write(s);
-            Thread.Sleep(1000);
+            Thread.Sleep(750);
             Console.Write("\b \b");
             i++;
 

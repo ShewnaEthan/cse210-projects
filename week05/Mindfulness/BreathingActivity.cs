@@ -14,7 +14,7 @@ public class BreathingActivity : Activity
         SetDuration(int.Parse(Console.ReadLine()));
          Console.Clear();
         Console.WriteLine("Get Ready...");
-        DisplaySpinner(8);
+        DisplaySpinner(5);
         DateTime startTime = DateTime.Now;
         DateTime endTime = startTime.AddSeconds(GetDuration());
         while (DateTime.Now <= endTime)

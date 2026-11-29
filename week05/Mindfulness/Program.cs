@@ -20,8 +20,32 @@ class Program
         {
             Console.Clear();
             Console.WriteLine("Menu Options:");
+            Console.WriteLine(" 1. Start Breathing Activity");
+            Console.WriteLine(" 2. Start Reflecting Activity");
+            Console.WriteLine(" 3. Start Listing Activity");
+            Console.WriteLine(" 4. Quit");
+            Console.Write("Select a choice from the menu: ");
+            menuOption = int.Parse(Console.ReadLine());
+            if (menuOption == 4)
+            {
+                Console.WriteLine("Exiting program...");
+            }
+            else if (menuOption == 3)
+            {
+                listingActivity.Run();
+            }
+            else if (menuOption == 2)
+            {
+                reflectingActivity.Run();
+            }
+            else if (menuOption == 1)
+            {
+                breathingActivity.Run();
+            }
+            else
+            {
+                Console.WriteLine("Invalid Option, Try again.");
+            }
         }
-
-        breathingActivity.Run();
     }
 }

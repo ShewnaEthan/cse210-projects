@@ -14,10 +14,27 @@ public class ListingActivity : Activity
     {
         DisplayStartingMessage();
         Console.WriteLine("");
-        Console.Write("How long, in seconds, would you like to do the activity for?");
-        Console.Clear();
+        Console.Write("How long, in seconds, would you like to do the activity for? ");
         SetDuration(int.Parse(Console.ReadLine()));
+        Console.Clear();
         Console.WriteLine("Get Ready...");
+        DisplaySpinner(8);
+        Console.WriteLine("List as many responses as you can to the following prompt");
+        Console.WriteLine($" --- {GetRandomPrompt()} ---");
+        Console.Write("You may begin in: ");
+        ShowCountDown(5);
+                    Console.WriteLine();
+        DateTime startTime = DateTime.Now;
+        DateTime endTime = startTime.AddSeconds(GetDuration());
+        while (DateTime.Now <= endTime)
+        {
+            Console.Write("> ");
+            Console.ReadLine();
+            _count++;
+        }
+        Console.WriteLine($"You listed {_count} items!");
+        Console.WriteLine("");
+        DisplayEndingMessage();
     }
     public string GetRandomPrompt()
     {

@@ -14,9 +14,9 @@ public class ReflectingActivity : Activity
     {
         DisplayStartingMessage();
         Console.WriteLine("");
-        Console.Write("How long, in seconds, would you like to do the activity for?");
-        Console.Clear();
+        Console.Write("How long, in seconds, would you like to do the activity for? ");
         SetDuration(int.Parse(Console.ReadLine()));
+        Console.Clear();
         Console.WriteLine("Get Ready...");
     }
     public string GetRandomPrompt()
