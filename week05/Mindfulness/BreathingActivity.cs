@@ -1,10 +1,10 @@
-public class BreathingActivity
+public class BreathingActivity : Activity
 {
-    public BreathingActivity(string name, string description, string duration) : base(name, description, duration)
+    public BreathingActivity(string name, string description, int duration) : base(name, description, duration)
     {
-        _name = name;
-        _description = description;
-        _duration = duration;
+        SetName(name);
+        SetDescription(description);
+        SetDuration(duration);
     }
     public void Run()
     {

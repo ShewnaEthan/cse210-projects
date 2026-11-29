@@ -1,12 +1,12 @@
-public class ListingActivtiy
+public class ListingActivity : Activity
 {
     private int _count;
     private List<string> _prompts;
-    public ListingActivity(string name, string description, string duration, string prompts, string count) : base(name, description, duration)
+    public ListingActivity(string name, string description, int duration, List<string> prompts, int count) : base(name, description, duration)
     {
-        _name = name;
-        _description = description;
-        _duration = duration;
+        SetName(name);
+        SetDescription(description);
+        SetDuration(duration);
         _prompts = prompts;
         _count = count;
     }
@@ -14,12 +14,18 @@ public class ListingActivtiy
     {
         
     }
-    public void GetRandomPrompt()
+    public string GetRandomPrompt()
     {
-        
+        Random randomgenerator = new Random();
+        int magicNum = randomgenerator.Next(0, _prompts.Count);
+        string prompt = _prompts[magicNum];
+        return prompt;
     }
     public List<string> GetListFromUser()
     {
-        return ["test", "123"];
+        Console.Write(">");
+        List<string> userList = [];
+        userList.Add(Console.ReadLine());
+        return userList;
     }
 }
