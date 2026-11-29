@@ -1,0 +1,36 @@
+Activity class:
+    - _starting_message string
+    - _ending_message string
+    - _duration int
+    - _howOften int
+    - _prompts list<string>
+    - TrackTime() void
+    - SelectRandomPrompt() string
+    - Wait(int numberOfSeconds) 
+    - DisplayStartMessage() void
+    - DisplayEndMessage() void
+    - DisplyCountdown() void
+
+    Constructors:
+        Activity(duration, howoften)
+        Activity(duration, howoften, prompts)
+
+Breathing Activity class:
+    BreatheTime() : tells user to breathe in and out alternating every 5 seconds   void
+    Constructor:
+        Activity(duration, howoften)
+
+Reflection Class: 
+    - _questions list<string>
+    - ListQuestions() void
+    - DisplaySpinner() void
+
+    Constructor:
+        Activity(duration, howoften, prompts)
+
+List Activity Class:
+    - _numItems int
+    - CountItems() int
+    Constructor:
+        Activity(duration, howoften, prompts)
+
