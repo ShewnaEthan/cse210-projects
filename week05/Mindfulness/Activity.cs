@@ -11,6 +11,7 @@ public class Activity
     }
     public void DisplayStartingMessage()
     {
+        Console.Clear();
         Console.WriteLine($"Welcome to the {_name} Activity!");
         Console.WriteLine();
         Console.WriteLine(_description);
@@ -46,7 +47,16 @@ public class Activity
     }
     public void ShowCountDown(int seconds)
     {
-        
+        DateTime startTime = DateTime.Now;
+        DateTime endTime = startTime.AddSeconds(seconds);
+
+        while (DateTime.Now < endTime) 
+        {
+            Console.Write(seconds);
+            Thread.Sleep(1000);
+            Console.Write("\b \b");
+            seconds--;
+        }
     }
     public void SetName(string name)
     {

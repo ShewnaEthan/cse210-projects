@@ -12,7 +12,12 @@ public class ReflectingActivity : Activity
     }
     public void Run()
     {
-        
+        DisplayStartingMessage();
+        Console.WriteLine("");
+        Console.Write("How long, in seconds, would you like to do the activity for?");
+        Console.Clear();
+        SetDuration(int.Parse(Console.ReadLine()));
+        Console.WriteLine("Get Ready...");
     }
     public string GetRandomPrompt()
     {
@@ -23,14 +28,17 @@ public class ReflectingActivity : Activity
     }
     public string GetRandomQuestion()
     {
-        return "";
+        Random randomgenerator = new Random();
+        int magicNum = randomgenerator.Next(0, _questions.Count);
+        string question = _questions[magicNum];
+        return question;
     }
     public void DisplayPrompt()
     {
-        
+        Console.WriteLine($" --- {GetRandomPrompt} ---");
     }
     public void DisplayQuestions()
     {
-        
+        Console.Write($"> {GetRandomQuestion}");
     }
 }

@@ -2,17 +2,22 @@ public class ListingActivity : Activity
 {
     private int _count;
     private List<string> _prompts;
-    public ListingActivity(string name, string description, int duration, List<string> prompts, int count) : base(name, description, duration)
+    public ListingActivity(string name, string description, int duration, List<string> prompts) : base(name, description, duration)
     {
         SetName(name);
         SetDescription(description);
         SetDuration(duration);
         _prompts = prompts;
-        _count = count;
+        _count = 0;
     }
     public void Run()
     {
-        
+        DisplayStartingMessage();
+        Console.WriteLine("");
+        Console.Write("How long, in seconds, would you like to do the activity for?");
+        Console.Clear();
+        SetDuration(int.Parse(Console.ReadLine()));
+        Console.WriteLine("Get Ready...");
     }
     public string GetRandomPrompt()
     {
