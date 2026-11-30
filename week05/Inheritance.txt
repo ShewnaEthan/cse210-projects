@@ -1,0 +1,36 @@
+Inheritance is when a class passes on attributes to another class.
+The relationship between the classes has a few names, one example is Parent and child classes.
+The parent class is the class that has all of the base attributes and methods. The child class then
+inherites those attributes and methods. 
+
+A benfit of inheritance is that you can reuse attributes and methods in multiple classes without having to redifine them.
+
+An application of this is if you have a varible and a method that needs to be used in multiple, similar classes
+such as a base "book" class that has a number of pages, an author, and a reading level.
+You could then use all of these varibles in classes derived from this class and then added anything extra you need
+for the more specific class.
+
+Example from project:
+Parent class:
+    public class Activity
+    {
+        private string _name;
+        private string _description;
+        private int _duration;
+
+        ...
+
+    }
+
+Child class:
+    public class BreathingActivity : Activity
+    {
+        public BreathingActivity(string name, string description, int duration) : base(name, description, duration)
+        {
+            SetName(name);
+            SetDescription(description);
+            SetDuration(duration);
+        }
+
+        ...
+    }
