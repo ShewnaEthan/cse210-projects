@@ -23,7 +23,7 @@ public class ListingActivity : Activity
         Console.WriteLine($" --- {GetRandomPrompt()} ---");
         Console.Write("You may begin in: ");
         ShowCountDown(5);
-                    Console.WriteLine();
+        Console.WriteLine();
         DateTime startTime = DateTime.Now;
         DateTime endTime = startTime.AddSeconds(GetDuration());
         while (DateTime.Now <= endTime)
@@ -32,7 +32,9 @@ public class ListingActivity : Activity
             Console.ReadLine();
             _count++;
         }
+        UpdateTotalDuration();
         Console.WriteLine($"You listed {_count} items!");
+
         Console.WriteLine("");
         DisplayEndingMessage();
     }

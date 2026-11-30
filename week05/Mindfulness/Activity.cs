@@ -3,11 +3,13 @@ public class Activity
     private string _name;
     private string _description;
     private int _duration;
+    private int _totalDuration;
     public Activity(string name, string description, int duration)
     {
         _name = name;
         _description = description;
         _duration = duration;
+        _totalDuration = 0;
     }
     public void DisplayStartingMessage()
     {
@@ -20,7 +22,10 @@ public class Activity
     {
         Console.WriteLine("Well Done!");
         DisplaySpinner(3);
+        Console.WriteLine();
         Console.WriteLine($"You have completed another {_duration} seconds of the {_name} Activity");
+        Console.WriteLine($"You have completed {_totalDuration} seconds in total.");
+        DisplaySpinner(5);
     }
     public void DisplaySpinner(int seconds)
     {
@@ -59,6 +64,10 @@ public class Activity
             seconds--;
         }
     }
+    public void UpdateTotalDuration()
+    {
+        _totalDuration += _duration;
+    }
     public void SetName(string name)
     {
         _name = name;
@@ -82,5 +91,9 @@ public class Activity
     public int GetDuration()
     {
         return _duration;
+    }
+    public int GetTotalDuration()
+    {
+        return _totalDuration;
     }
 }

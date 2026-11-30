@@ -2,6 +2,8 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 
+// Addtion: I made it so the program tracks the total amount of time an activity has been done for.
+
 class Program
 {
     static void Main(string[] args)

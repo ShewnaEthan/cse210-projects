@@ -18,6 +18,29 @@ public class ReflectingActivity : Activity
         SetDuration(int.Parse(Console.ReadLine()));
         Console.Clear();
         Console.WriteLine("Get Ready...");
+        DisplaySpinner(5);
+        Console.WriteLine();
+        Console.WriteLine("Consider the following prompt:");
+        Console.WriteLine();
+        DisplayPrompt();
+        Console.WriteLine();
+        Console.Write("When you have something in mind press enter to continue.");
+        Console.ReadLine();
+        Console.WriteLine("Now consider each of the following questions as they relate to this experience.");
+        Console.Write("You may begin in: ");
+        ShowCountDown(5);
+        Console.WriteLine();
+        DateTime startTime = DateTime.Now;
+        DateTime endTime = startTime.AddSeconds(GetDuration());
+        Console.Clear();
+        while (DateTime.Now <= endTime)
+        {
+            DisplayQuestion();
+            DisplaySpinner(8);
+        }
+        UpdateTotalDuration();
+        Console.WriteLine("");
+        DisplayEndingMessage();
     }
     public string GetRandomPrompt()
     {
@@ -35,10 +58,10 @@ public class ReflectingActivity : Activity
     }
     public void DisplayPrompt()
     {
-        Console.WriteLine($" --- {GetRandomPrompt} ---");
+        Console.WriteLine($" --- {GetRandomPrompt()} ---");
     }
-    public void DisplayQuestions()
+    public void DisplayQuestion()
     {
-        Console.Write($"> {GetRandomQuestion}");
+        Console.WriteLine($"> {GetRandomQuestion()}");
     }
 }
