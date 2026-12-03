@@ -1,0 +1,39 @@
+Goal Class Base goal class that all the others will be derived from.
+ -string _name
+ -string _description
+ -int _pointValue
+
+ - RecordGoal() abstract
+ - CheckCompletion() Bool
+ - GetGoalString() String
+ - GetGoalRepresentation() String
+
+SimpleGoal Class - makes a goal to be completed once
+ - Bool isCompleted
+ - polymorph all base class methods
+
+
+EternalGoal Class - Goal that can be completed infinite times(is never done)
+ - polymorph all base class methods
+
+
+ChecklistGoal Class - Goal is only completed after x times
+ 
+ - int _pointBonus
+ - int _target
+ - int _numCompleted 
+
+ - polymorph all base class methods
+
+
+GoalMananger
+ - List<Goal> _goals 
+ - int _score
+
+- LoadFile() string
+- SaveFile() Void
+- AddGoal() Void
+- ListGoals() Void
+- DisplayGoalList() Void
+- RecordEvent() Void
+- RemoveGoal() Void
