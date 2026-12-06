@@ -1,4 +1,0 @@
-55
-SimpleGoal~Eat Cheese~Eat more cheese for more protein gains~5~True
-EternalGoal~Improve at smo~Contuine to get better at smo every week~20
-ChecklistGoal~Speedrun any%~Complete an any% speedrun of smo~30~300~3~1
