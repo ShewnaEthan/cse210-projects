@@ -11,7 +11,7 @@ public class CyclingActivity : Activity
     }
     public override double GetDistance()
     {
-
+        return _length * _speed / 60;
     }
 
     public override double GetSpeed()
@@ -20,6 +20,6 @@ public class CyclingActivity : Activity
     }
     public override double GetPace()
     {
-
+        return 60 / GetDistance();
     }
 }

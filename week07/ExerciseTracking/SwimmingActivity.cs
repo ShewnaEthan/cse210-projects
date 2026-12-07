@@ -13,16 +13,16 @@ public class SwimmingActivity : Activity
     }
     public override double GetDistance()
     {
-        
+        return _laps * 50 / 1000;
     }
     public override double GetSpeed()
     {
-
+        return GetDistance() / _length * 60;
     }
 
     public override double GetPace()
     {
-
+        return 60 / GetDistance();
     }
 
 }

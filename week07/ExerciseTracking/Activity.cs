@@ -1,6 +1,4 @@
-using System.Diagnostics;
-
-public abstract class activity
+public abstract class Activity
 {
     protected string _name;
     protected string _date;
@@ -16,8 +14,8 @@ public abstract class activity
     public abstract double GetDistance();
     public abstract double GetSpeed();
     public abstract double GetPace();
-    public virtual string GetSummary()
+    public string GetSummary()
     {
-        return $"{_date} {_name} ({_length} min) - Distance: {GetDistance()} km, Speed: {GetSpeed()} kph, Pace: {GetPace()} min per km";
+        return $"{_date} {_name} ({_length} min) - Distance: {Math.Round(GetDistance(), 1)} km, Speed: {Math.Round(GetSpeed(), 1)} kph, Pace: {Math.Round(GetPace(), 1)} min per km";
     }
 }
