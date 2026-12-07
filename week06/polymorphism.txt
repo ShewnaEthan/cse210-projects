@@ -1,0 +1,57 @@
+Polymorphism builds on the concepts of inheritance. It allows you to make methods in a parent class that can be changed or
+overriden by the children class. The parent class's method can have behaviours of its own but its doesn't need to have them.
+
+A benifit of polymorphism is that it allows vary behaviour depending on context while using the same parent class.
+
+An application of this is when you want to call a method on any object in a list of parent class objects, and change the
+outcome. This is done by polymorphing a method to do something different in each child class.
+
+Exapmle from the assignment:
+
+public abstract class Goal
+{
+    ...
+    public abstract int RecordEvent();
+    ...
+}
+
+public class SimpleGoal : Goal
+{
+    ...
+    public override int RecordEvent()
+    {
+        _isComplete = true;
+        return GetPoints();
+    }
+    ...
+}
+public class ChecklistGoal : Goal
+{
+    ...
+    public override int RecordEvent()
+    {
+        _amountComplete++;
+        int pointAmount = GetPoints();
+        if (_amountComplete >= _target)
+        {
+            pointAmount = _bonus;
+        }
+        return pointAmount;
+    }
+    ...
+}
+
+In a method inside the goal manager class:
+
+    Console.Write("What goal did you acomplish? ");
+    int goalToRecord = int.Parse(Console.ReadLine());
+    if (!_goals[goalToRecord - 1].IsComplete())
+            {
+                int points = _goals[goalToRecord - 1].RecordEvent();
+                Console.WriteLine($"Congrats you earned {points} points!");
+                _score += points;
+                Console.WriteLine($"You have {_score} points total");
+
+            }
+
+^ this will behave diffently depending on what kind of goal object is found in _goals
