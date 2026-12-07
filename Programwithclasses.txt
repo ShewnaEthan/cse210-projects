@@ -1,0 +1,39 @@
+Abstraction:
+    Defintion: Spliting the program in to multiple different parts that are built indivdually. This parts can still 
+               interact with each other.
+
+    Use: I used this in almost every program I wrote for this class when I made each class exsist in it's own file.
+
+    Flexibility: This makes you program easier to edit because each piece is in its own area that allows you to
+                 find what you need to edit with ease.
+
+Encapsulation:
+    Defintion: Hiding or encapsulating information from the rest of the program so it can't access in directly.
+
+    Use: I used this when I made an attribute private so it could only be accessed directly by the class containing it.
+
+    Flexibility: Encapsulation allows programs to be more flexible because you only need to change how data is stored
+                 and managed within the class it is contained in. Other classes that need this information make use of getters
+                 and setters that make it so it only mattters how information is handled to the class storing it.
+
+Inheritance:
+    Defintion: Classes pass on their attributes and methods to a special type of class called a derived class that inherit
+               all the attributes and methods of the intial or base class.
+
+    Use: I used this in the exersice program when I had a base "Activity" class that had some base features that were passed down
+         to the child classes "RunningActivity", "CyclingActivity", and "SwimmingActivity".
+
+    Flexibility: This makes a program more flexible and easy to work with because it allows you to use repeated code that you 
+                 only need to edit in one spot. It's similar to how functions are defined once, but then can be used in multiple
+                 situations.
+
+Polymorphism:
+    Defintion: Changing the behavouirs of base class method in its derived classes to better fit the needs of the derived class.
+
+    Use: I used this in the exersice program when I made the behavouir of the a "GetDistance" method change in each of the 
+         derived classes.
+
+    Flexibility: This allows your program to change behavouir depending on the context. For example you can loop through a list
+                 of base class objects and apply a method that the base class has. Then because each of the derived classes in
+                 that list inherit the method but change it, the behavouir will be different depending on which specific child 
+                 class the method is applied to.
